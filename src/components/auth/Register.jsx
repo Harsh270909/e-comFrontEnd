@@ -1,9 +1,11 @@
+
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import InputField from '../shared/InputField';
 import { Link } from 'react-router-dom';
 import { FaUserPlus } from 'react-icons/fa';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { useDispatch } from 'react-redux';
 import { registerNewUser } from '../../store/actions';
 import toast from 'react-hot-toast';
@@ -12,6 +14,7 @@ import Spinner2 from '../shared/Spinner2';
 const Register = () => {
     const navigate = useNavigate();
     const [loader, setLoader] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
     const dispatch=useDispatch();
 
     const {
@@ -72,17 +75,27 @@ const Register = () => {
                     placeholder="Enter your email "
                     />
 
+                    <div className="relative">
                     <InputField 
                     label="Password"
                     required
                     id="password"
                     min={6}
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     register={register}
                     errors={errors}
                     message="*Password is required"
                     placeholder="Enter your Password "
                     />
+
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-[42px] -translate-y-1/2 text-gray-600 cursor-pointer"
+                    >
+                      {showPassword ? <FaEyeSlash /> : <FaEye />}
+                    </button>
+                    </div>
               </div>
 
              <button
@@ -121,4 +134,4 @@ const Register = () => {
     );
 }
 
-export default Register
+export default Register;

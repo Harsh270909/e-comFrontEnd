@@ -1,7 +1,9 @@
+
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import {AiOutlineLogin} from 'react-icons/ai';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import InputField from '../shared/InputField';
 import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
@@ -13,6 +15,7 @@ function Login() {
 
     const navigate = useNavigate();
     const [loader, setLoader] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
     const dispatch=useDispatch();
 
     const {
@@ -48,6 +51,7 @@ function Login() {
                 </div>
               <hr className="mt-2 mb-5 text-black"></hr>
               <div className='flex flex-col gap-3'>
+                 
                   <InputField 
                     label="UserName"
                     required
@@ -59,16 +63,27 @@ function Login() {
                     placeholder="Enter Username"
                     />
 
-                                      <InputField 
+                  <div className="relative">
+                    <InputField 
                     label="Password"
                     required
                     id="password"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     register={register}
                     errors={errors}
                     message="*Password is required"
                     placeholder="Enter your Password "
                     />
+
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-[42px] -translate-y-1/2 text-gray-600 cursor-pointer"
+                    >
+                      {showPassword ? <FaEyeSlash /> : <FaEye />}
+                    </button>
+                  </div>
+
               </div>
 
                         <button
